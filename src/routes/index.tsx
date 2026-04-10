@@ -176,14 +176,40 @@ const Hero = () => (
       position: "relative", minHeight: "100vh",
       display: "flex", flexDirection: "column", alignItems: "center",
       justifyContent: "center", textAlign: "center",
-      background: `radial-gradient(ellipse at 50% 30%, ${C.bg} 0%, ${C.bgDark} 70%, ${C.bgAlt} 100%)`,
+      background: C.bgDark,
       overflow: "hidden", padding: "40px 24px",
     }}
   >
+    {/* Background video */}
+    <video
+      autoPlay
+      muted
+      loop
+      playsInline
+      style={{
+        position: "absolute",
+        top: 0, left: 0, width: "100%", height: "100%",
+        objectFit: "cover", zIndex: 0,
+      }}
+    >
+      <source src="/video/hero-bg.mp4" type="video/mp4" />
+    </video>
+
+    {/* Dark overlay */}
+    <div
+      style={{
+        position: "absolute",
+        top: 0, left: 0, width: "100%", height: "100%",
+        background: "linear-gradient(180deg, rgba(9,26,24,0.75) 0%, rgba(13,74,71,0.6) 40%, rgba(9,26,24,0.8) 100%)",
+        zIndex: 1,
+      }}
+    />
+
+    {/* Decorative border */}
     <div
       style={{
         position: "absolute", top: "20px", left: "20px", right: "20px", bottom: "20px",
-        border: `1px solid ${C.border}`, pointerEvents: "none",
+        border: `1px solid ${C.border}`, pointerEvents: "none", zIndex: 2,
       }}
     >
       <DecoCorner style={{ position: "absolute", top: -1, left: -1 }} />
@@ -192,65 +218,134 @@ const Hero = () => (
       <DecoCorner style={{ position: "absolute", bottom: -1, right: -1, transform: "scale(-1)" }} />
     </div>
 
-    <DecoSunburst width={160} />
+    {/* Hero content */}
+    <div style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
+      <DecoSunburst width={160} />
 
-    <div style={{ marginTop: "32px", marginBottom: "16px" }}>
-      <span style={{ ...labelStyle, fontSize: "11px", letterSpacing: "5px" }}>
-        DURHAM, ONTARIO &nbsp;·&nbsp; 92 ACRES
-      </span>
+      <div style={{ marginTop: "32px", marginBottom: "16px" }}>
+        <span style={{ ...labelStyle, fontSize: "11px", letterSpacing: "5px" }}>
+          DURHAM, ONTARIO &nbsp;·&nbsp; 92 ACRES
+        </span>
+      </div>
+
+      <h1
+        style={{
+          fontFamily: fonts.display, fontSize: "clamp(40px, 9vw, 88px)",
+          fontWeight: 700, color: C.cream, lineHeight: 1.05,
+          marginBottom: "8px", maxWidth: "800px",
+        }}
+      >
+        Still Life
+        <br />
+        <span style={{ color: C.gold, fontStyle: "italic" }}>Retreat</span>
+      </h1>
+
+      <div style={{ margin: "28px 0" }}>
+        <DecoSunburst width={120} />
+      </div>
+
+      <p
+        style={{
+          fontFamily: fonts.body, fontSize: "clamp(17px, 2.5vw, 21px)",
+          color: C.creamMuted, maxWidth: "540px", lineHeight: 1.7,
+          fontStyle: "italic", marginBottom: "48px",
+        }}
+      >
+        Ninety-two acres of private woodland, meadow, and lake —
+        a place to disconnect from the world and reconnect with what matters.
+      </p>
+
+      <a
+        href="#about"
+        onClick={(e) => { e.preventDefault(); document.querySelector("#about")?.scrollIntoView({ behavior: "smooth" }); }}
+        style={{
+          display: "inline-block", fontFamily: fonts.heading, fontSize: "12px",
+          letterSpacing: "4px", textTransform: "uppercase", color: C.creamMuted,
+          border: `1px solid ${C.border}`, padding: "14px 40px",
+          textDecoration: "none", transition: "all 0.3s ease", cursor: "pointer",
+        }}
+        onMouseEnter={(e) => {
+          const el = e.currentTarget;
+          el.style.borderColor = C.gold;
+          el.style.color = C.gold;
+          el.style.background = "rgba(201,151,58,0.08)";
+        }}
+        onMouseLeave={(e) => {
+          const el = e.currentTarget;
+          el.style.borderColor = C.border;
+          el.style.color = C.creamMuted;
+          el.style.background = "transparent";
+        }}
+      >
+        Discover the Grounds
+      </a>
+
+      {/* Featured Event */}
+      <div
+        style={{
+          marginTop: "48px", padding: "24px 32px",
+          border: `1px solid ${C.border}`, background: "rgba(201,151,58,0.06)",
+          textAlign: "center", maxWidth: "480px", position: "relative",
+        }}
+      >
+        <div
+          style={{
+            position: "absolute", top: "-10px", left: "50%",
+            transform: "translateX(-50%)", background: C.gold, color: C.bgAlt,
+            fontFamily: fonts.heading, fontSize: "9px", letterSpacing: "2px",
+            textTransform: "uppercase", padding: "3px 14px",
+          }}
+        >
+          Featured Event
+        </div>
+
+        <p
+          style={{
+            fontFamily: fonts.display, fontSize: "clamp(18px, 3vw, 24px)",
+            color: C.cream, fontWeight: 600, lineHeight: 1.3, marginBottom: "4px",
+          }}
+        >
+          A Roaring Twenties{" "}
+          <span style={{ color: C.gold, fontStyle: "italic" }}>Night Under the Stars</span>
+        </p>
+
+        <p
+          style={{
+            fontFamily: fonts.heading, fontSize: "11px", letterSpacing: "2px",
+            textTransform: "uppercase", color: C.creamMuted, marginBottom: "20px",
+          }}
+        >
+          Saturday, August 15, 2026
+        </p>
+
+        <a
+          href="https://event.stillliferetreat.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{
+            display: "inline-block", fontFamily: fonts.heading, fontSize: "11px",
+            letterSpacing: "3px", textTransform: "uppercase", color: C.bgAlt,
+            background: `linear-gradient(135deg, ${C.gold}, ${C.goldLight})`,
+            padding: "12px 32px", textDecoration: "none",
+            transition: "all 0.3s ease", cursor: "pointer",
+          }}
+          onMouseEnter={(e) => {
+            const el = e.currentTarget;
+            el.style.background = `linear-gradient(135deg, ${C.goldLight}, ${C.goldBright})`;
+            el.style.transform = "translateY(-2px)";
+            el.style.boxShadow = "0 8px 32px rgba(201,151,58,0.3)";
+          }}
+          onMouseLeave={(e) => {
+            const el = e.currentTarget;
+            el.style.background = `linear-gradient(135deg, ${C.gold}, ${C.goldLight})`;
+            el.style.transform = "translateY(0)";
+            el.style.boxShadow = "none";
+          }}
+        >
+          Event Details &amp; Tickets
+        </a>
+      </div>
     </div>
-
-    <h1
-      style={{
-        fontFamily: fonts.display, fontSize: "clamp(40px, 9vw, 88px)",
-        fontWeight: 700, color: C.cream, lineHeight: 1.05,
-        marginBottom: "8px", maxWidth: "800px",
-      }}
-    >
-      Still Life
-      <br />
-      <span style={{ color: C.gold, fontStyle: "italic" }}>Retreat</span>
-    </h1>
-
-    <div style={{ margin: "28px 0" }}>
-      <DecoSunburst width={120} />
-    </div>
-
-    <p
-      style={{
-        fontFamily: fonts.body, fontSize: "clamp(17px, 2.5vw, 21px)",
-        color: C.creamMuted, maxWidth: "540px", lineHeight: 1.7,
-        fontStyle: "italic", marginBottom: "48px",
-      }}
-    >
-      Ninety-two acres of private woodland, meadow, and lake —
-      a place to disconnect from the world and reconnect with what matters.
-    </p>
-
-    <a
-      href="#about"
-      onClick={(e) => { e.preventDefault(); document.querySelector("#about")?.scrollIntoView({ behavior: "smooth" }); }}
-      style={{
-        display: "inline-block", fontFamily: fonts.heading, fontSize: "12px",
-        letterSpacing: "4px", textTransform: "uppercase", color: C.creamMuted,
-        border: `1px solid ${C.border}`, padding: "14px 40px",
-        textDecoration: "none", transition: "all 0.3s ease", cursor: "pointer",
-      }}
-      onMouseEnter={(e) => {
-        const el = e.currentTarget;
-        el.style.borderColor = C.gold;
-        el.style.color = C.gold;
-        el.style.background = "rgba(201,151,58,0.08)";
-      }}
-      onMouseLeave={(e) => {
-        const el = e.currentTarget;
-        el.style.borderColor = C.border;
-        el.style.color = C.creamMuted;
-        el.style.background = "transparent";
-      }}
-    >
-      Discover the Grounds
-    </a>
   </section>
 );
 
