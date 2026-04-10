@@ -1,46 +1,45 @@
 /**
- * Post-build script: generates dist/client/index.html for static hosting (GitHub Pages).
- * TanStack Start produces SSR output with no index.html in dist/client/.
- * This script creates a minimal HTML shell that loads the client-side JS/CSS.
+ * Pre-render script: starts the Vite dev server, fetches the rendered HTML,
+ * and saves it as dist/client/index.html for static hosting (GitHub Pages).
  */
+import { createServer } from "vite";
 import fs from "fs";
 import path from "path";
 
-const clientDir = path.resolve("dist/client");
-const assetsDir = path.join(clientDir, "assets");
-
-const files = fs.readdirSync(assetsDir);
-const cssFile = files.find((f) => f.endsWith(".css"));
-const jsFiles = files.filter((f) => f.endsWith(".js"));
-// The entry chunk imports the main chunk; find the smaller one (entry)
-const entryJs = jsFiles.sort(
-  (a, b) =>
-    fs.statSync(path.join(assetsDir, a)).size -
-    fs.statSync(path.join(assetsDir, b)).size
-)[0];
-
 const base = process.env.GITHUB_PAGES_BASE || "/";
 
-const html = `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Still Life Retreat</title>
-  <meta name="description" content="92 acres of private woodland, meadow, and lake in Durham, Ontario" />
-  <meta property="og:title" content="Still Life Retreat" />
-  <meta property="og:description" content="92 acres of private woodland, meadow, and lake in Durham, Ontario" />
-  <meta property="og:type" content="website" />
-  <link rel="stylesheet" href="${base}assets/${cssFile}" />
-</head>
-<body>
-  <div id="root"></div>
-  <script type="module" src="${base}assets/${entryJs}"></script>
-</body>
-</html>
-`;
+async function prerender() {
+  // Start vite dev server programmatically
+  const server = await createServer({
+    server: { port: 4199, host: "127.0.0.1" },
+    logLevel: "warn",
+  });
+  await server.listen();
 
-fs.writeFileSync(path.join(clientDir, "index.html"), html);
-// GitHub Pages SPA fallback: copy index.html to 404.html
-fs.writeFileSync(path.join(clientDir, "404.html"), html);
-console.log(`Generated index.html and 404.html in dist/client/`);
+  try {
+    // Fetch the rendered page
+    const res = await fetch("http://127.0.0.1:4199/");
+    let html = await res.text();
+
+    // Rewrite asset paths to use the GitHub Pages base path
+    if (base !== "/") {
+      // Replace /assets/ references with base-prefixed paths
+      html = html.replace(/(?<=["'(])\/assets\//g, `${base}assets/`);
+      // Replace other root-relative paths (like /video/)
+      html = html.replace(/(?<=["'(])\/video\//g, `${base}video/`);
+      html = html.replace(/(?<=["'(])\/placeholder\./g, `${base}placeholder.`);
+    }
+
+    const clientDir = path.resolve("dist/client");
+    fs.writeFileSync(path.join(clientDir, "index.html"), html);
+    fs.writeFileSync(path.join(clientDir, "404.html"), html);
+    console.log("Generated index.html and 404.html via pre-render");
+  } finally {
+    await server.close();
+  }
+}
+
+prerender().catch((e) => {
+  console.error("Pre-render failed:", e);
+  process.exit(1);
+});
