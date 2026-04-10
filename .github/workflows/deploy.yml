@@ -28,13 +28,9 @@ jobs:
       - run: bun install --frozen-lockfile
 
       - run: bun run build
-        env:
-          GITHUB_PAGES_BASE: /${{ github.event.repository.name }}/
 
       - name: Generate static index.html
         run: node scripts/generate-static-html.js
-        env:
-          GITHUB_PAGES_BASE: /${{ github.event.repository.name }}/
 
       - uses: actions/upload-pages-artifact@v3
         with:
