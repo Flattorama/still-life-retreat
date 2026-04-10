@@ -172,6 +172,7 @@ export default defineConfig(({ command, mode }) => {
   }
 
   return {
+    base: process.env.GITHUB_PAGES_BASE || "/",
     server: {
       host: "::",
       port: 8080,
