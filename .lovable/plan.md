@@ -1,32 +1,39 @@
 
 
-## Still Life Retreat — Root Domain Website
+## Hero Updates — Video Background + Featured Event CTA
 
-A single-page placeholder website for Still Life Retreat (stillliferetreat.com), featuring an elegant Art Deco design with deep teal and gold color palette.
+### Overview
+Two changes to the Hero section in `src/routes/index.tsx`: add a looping video background with dark overlay, and insert a Featured Event CTA card below the "Discover the Grounds" button.
 
-### What we'll build
+### Changes
 
-A single scrolling page with these sections in order:
-1. **Hero** — Full-viewport with "Still Life Retreat" title, location label, sunburst ornaments, film grain overlay, and Art Deco corner frames
-2. **About ("The Retreat")** — Property description in a decorative bordered frame, plus a 4-column feature grid (92 Acres, Spring-Fed Pond, Dark Sky Stargazing, Fire Pit & BBQ)
-3. **The Grounds** — 2×2 card grid describing Woodlands & Trails, Meadows & Gardens, The Water, After Dark
-4. **The Stay** — Brief framed text about farmhouse accommodation
-5. **Event CTA** — Roaring Twenties event promotion with gold CTA button linking to event.stillliferetreat.com
-6. **Find Us** — Address display + desaturated Google Maps embed
-7. **Footer** — Sunburst ornament, tagline, external links, Lumin8 credit
+**1. Video background setup**
+- Create `public/video/` directory and place the user's uploaded video as `hero-bg.mp4`
+- Note: No video file has been uploaded yet — the user will need to provide one, or we use the path and it shows the fallback background color until a video is added
 
-### Design details
-- **Colors**: Deep teal (#0D4A47), near-black (#111410), gold (#C9973A), cream (#F5EDD6)
-- **Typography**: Playfair Display (titles), Josefin Sans (labels/CTAs), Lora (body) — loaded from Google Fonts
-- **Decorative elements**: All inline SVG — corner brackets, sunbursts, diamond dividers, film grain overlay
-- **Animations**: Scroll-reveal fade-up on each section using IntersectionObserver
-- **No navigation bar** — simple scroll flow
-- **No images** — typography and SVG only
-- **All styling is inline** via JavaScript style objects (no Tailwind)
+**2. Hero section modifications** (lines 173–254 of `src/routes/index.tsx`)
 
-### Implementation
-- Port the provided App.jsx directly into `src/routes/index.tsx` as the complete page
-- Add Google Fonts import link to the root layout head
-- Update OG meta tags: title "Still Life Retreat", description "92 acres of private woodland, meadow, and lake in Durham, Ontario"
-- Set body background color to match the design (#111410)
+- **Replace** the `radial-gradient` background (line 179) with `background: C.bgDark` as a fallback
+- **Insert** a `<video>` element as the first child of the hero `<section>` (autoPlay, muted, loop, playsInline, absolute positioned, objectFit cover, zIndex 0)
+- **Insert** a dark gradient overlay div after the video (absolute, zIndex 1)
+- **Add `zIndex: 2`** to the decorative border div (line 184)
+- **Wrap** all content after the border div (sunburst, label, h1, tagline, button) in a `<div style={{ position: "relative", zIndex: 2 }}>` container
+- **Insert** the Featured Event CTA block after the "Discover the Grounds" button (line 253), containing:
+  - Gold "Featured Event" badge (absolute positioned at top)
+  - Event title: "A Roaring Twenties Night Under the Stars"
+  - Date: "Saturday, August 15, 2026"
+  - Gold gradient CTA button linking to `https://event.stillliferetreat.com`
+
+**3. Color constants** — add `goldBright: "#F0D68A"` to the `C` palette if not already present (it is already there at line 24, confirmed)
+
+### Technical notes
+- No new dependencies needed
+- All styling remains inline JS objects
+- Film grain overlay (zIndex 9999) stays on top of everything
+- The hydration mismatch error in runtime is pre-existing and unrelated to these changes
+- The lower "Upcoming Event" section stays unchanged
+
+### File changes
+- `src/routes/index.tsx` — modify Hero component (lines 173–254)
+- `public/video/` — create directory (video file to be provided by user)
 
