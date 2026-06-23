@@ -4,10 +4,10 @@ import { useState, useEffect, useRef } from "react";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Still Life Retreat — 92 Acres in Durham, Ontario" },
-      { name: "description", content: "92 acres of private woodland, meadow, and lake in Durham, Ontario. A place to disconnect from the world and reconnect with what matters." },
+      { title: "Still Life Retreat — 93 Acres in Durham, Ontario" },
+      { name: "description", content: "93 acres of private woodland, meadow, and aquifer-fed lake in Durham, Ontario. A place to disconnect from the world and reconnect with what matters." },
       { property: "og:title", content: "Still Life Retreat" },
-      { property: "og:description", content: "92 acres of private woodland, meadow, and lake in Durham, Ontario" },
+      { property: "og:description", content: "93 acres of private woodland, meadow, and aquifer-fed lake in Durham, Ontario" },
       { property: "og:type", content: "website" },
     ],
   }),
@@ -224,7 +224,7 @@ const Hero = () => (
 
       <div style={{ marginTop: "32px", marginBottom: "16px" }}>
         <span style={{ ...labelStyle, fontSize: "11px", letterSpacing: "5px" }}>
-          DURHAM, ONTARIO &nbsp;·&nbsp; 92 ACRES
+          DURHAM, ONTARIO &nbsp;·&nbsp; 93 ACRES
         </span>
       </div>
 
@@ -251,7 +251,7 @@ const Hero = () => (
           fontStyle: "italic", marginBottom: "48px",
         }}
       >
-        Ninety-two acres of private woodland, meadow, and lake —
+        Ninety-three acres of private woodland, meadow, and aquifer-fed lake —
         a place to disconnect from the world and reconnect with what matters.
       </p>
 
@@ -368,20 +368,21 @@ const About = () => (
           <div style={{ ...bodyStyle, textAlign: "center" }}>
             <p style={{ marginBottom: "24px" }}>
               Tucked away in the small community of Durham within the municipality of
-              West Grey, Still Life Retreat sits on 92 acres of private land — sprawling
+              West Grey, Still Life Retreat sits on 93 acres of private land — sprawling
               woodlands with walkable trails, spacious meadows, manicured gardens, and
-              a spring-fed pond with a small beach for swimming on warm days.
+              an aquifer-fed lake with a newly designed beach for swimming on warm days.
             </p>
             <p style={{ marginBottom: "24px" }}>
-              For over sixteen years, this property served as a place of rest and restoration,
+              For over thirty years, this property served as a place of rest and restoration,
               welcoming guests seeking quiet reflection and renewal. That spirit endures.
               The land is home to abundant wildlife, spectacular stargazing free from
-              light pollution, and the kind of silence that city life makes you forget exists.
+              light pollution, and the kind of silence that makes you forget that city life exists.
             </p>
             <p>
-              Today, Still Life Retreat operates as a short-term rental — an older farmhouse-style
-              property with private rooms, ensuite bathrooms, and shared common areas.
-              The interiors are rustic and unpretentious. The grounds are the main event.
+              Today, Still Life Retreat operates as a wellness, retreat, event, and
+              nature-based eco-tourism destination — an older farmhouse-style property
+              with private rooms, ensuite bathrooms, and shared common areas. The interiors
+              are rustic and unpretentious. The grounds are the main event.
             </p>
           </div>
         </DecoBorderFrame>
@@ -399,8 +400,8 @@ const About = () => (
           }}
         >
           {[
-            { icon: "🌲", title: "92 Acres", desc: "Woodlands, meadows, gardens, and private trails to wander at your own pace." },
-            { icon: "🏊", title: "Spring-Fed Pond", desc: "A small beach and clean water for swimming on hot summer days." },
+            { icon: "🌲", title: "93 Acres", desc: "Woodlands, meadows, gardens, and private trails to wander at your own pace." },
+            { icon: "🏊", title: "Aquifer-Fed Lake", desc: "A newly designed beach and clean water for swimming on hot summer days." },
             { icon: "🌌", title: "Dark Sky Stargazing", desc: "Zero light pollution. The Milky Way is visible on clear nights." },
             { icon: "🔥", title: "Fire Pit & BBQ", desc: "Gather around the fire. Cook under the open sky. Stay as long as you like." },
           ].map((item) => (
@@ -452,11 +453,11 @@ const Grounds = () => (
             },
             {
               title: "The Meadows & Gardens",
-              body: "Open meadows bordered by manicured gardens create natural gathering spaces. In summer, wildflowers carpet the fields. In autumn, the colour is extraordinary.",
+              body: "Open meadows bordered by manicured gardens create natural gathering spaces. In summer, wildflowers carpet the fields. In autumn, the colours are extraordinary.",
             },
             {
               title: "The Water",
-              body: "A spring-fed pond anchors the property — clean enough for swimming, quiet enough for reflection. The small beach is the perfect spot to spend an afternoon doing absolutely nothing.",
+              body: "A spring-fed lake anchors the property — clean enough for swimming, quiet enough for reflection. The newly designed beach is the perfect spot to spend an afternoon doing absolutely nothing.",
             },
             {
               title: "After Dark",
@@ -512,7 +513,7 @@ const Accommodation = () => (
             </p>
             <p>
               You come here for the land, the sky, and the quiet. The house is where
-              you sleep. The 92 acres outside the door are where you live.
+              you sleep. The 93 acres outside the door are where you live.
             </p>
           </div>
         </DecoBorderFrame>
