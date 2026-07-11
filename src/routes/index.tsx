@@ -606,7 +606,7 @@ const Location = () => (
         >
           <iframe
             title="Still Life Retreat Location"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5689.0!2d-80.8133!3d44.1767!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s!2s394591+Concession+2,+Durham,+West+Grey,+ON!5e0!3m2!1sen!2sca!4v1"
+            src="https://maps.google.com/maps?q=Still+Life+Retreat,44.2695486,-80.8100649&ll=44.2695486,-80.8100649&z=14&hl=en&output=embed"
             width="100%"
             height="360"
             style={{ border: 0, filter: "saturate(0.6) brightness(0.8) contrast(1.1)" }}
